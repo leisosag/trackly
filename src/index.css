@@ -1,1 +1,5 @@
 @import 'tailwindcss';
+
+@utility content-frame {
+  @apply mx-auto max-w-4xl px-4 md:w-[calc(100%_-_3rem)];
+}

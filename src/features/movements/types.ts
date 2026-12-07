@@ -10,9 +10,7 @@ export interface Movement {
   description?: string;
   amount: number;
   date: string; // ISO string, ej: "2026-07-01T14:30:00.000Z"
-  // Para cuotas de crédito, date queda reubicada en el mes de su statementPeriod (mismo día/hora de la compra original, pero mes/año del resumen en que factura)
-  // Así balance, Movimientos y presupuestos, que filtran por date, la cuentan en el mes correcto.
-  // Ver shared/utils/generateInstallments.
+  // Las cuotas conservan la fecha de compra. statementPeriod indica el resumen al que se imputan.
   paymentMethodId?: string;
   statementPeriod?: string; // "2026-08" — solo para medio de pago crédito
   installment?: Installment; // solo para medio de pago crédito

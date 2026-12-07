@@ -21,7 +21,7 @@ export function MovementGroup({ group, onMovementClick }: MovementGroupProps) {
   const { income, expense } = calculateSummary(group.movements);
 
   return (
-    <div className="px-4">
+    <div>
       <div className="flex items-start justify-between gap-2 p-2 rounded-t-lg bg-neutral-200 dark:bg-mauve-900">
         <h3 className="text-sm font-medium capitalize text-neutral-700 dark:text-mauve-50">
           {formatGroupDate(group.date)}

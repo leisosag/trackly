@@ -8,18 +8,25 @@ interface FabProps {
 }
 
 export function Fab({ onClick, label = 'Agregar', className }: FabProps) {
-  return (
+  const button = (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
       className={cn(
-        'flex size-14 items-center justify-center rounded-full bg-neutral-900 dark:bg-cyan-300 text-white dark:text-mauve-900 shadow-lg transition-transform hover:scale-110 active:scale-95 hover:cursor-pointer',
-        className ??
-          'fixed z-6 bottom-12 md:bottom-17 -right-4 md:right-6 -translate-x-1/2',
+        'flex size-14 items-center justify-center rounded-full bg-neutral-900 text-white shadow-lg transition-transform hover:scale-110 active:scale-95 hover:cursor-pointer dark:bg-cyan-300 dark:text-mauve-900',
+        className ?? 'pointer-events-auto',
       )}
     >
       <PlusIcon size={24} weight="bold" />
     </button>
+  );
+
+  if (className != null) return button;
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-6 md:bottom-24">
+      <div className="content-frame flex justify-end">{button}</div>
+    </div>
   );
 }

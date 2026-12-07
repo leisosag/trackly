@@ -16,7 +16,7 @@ export function BalanceHeader({
   const { balance, income, expense } = calculateSummary(movements);
 
   return (
-    <header className="sticky top-0 z-2 bg-neutral-900 dark:bg-mauve-800 pb-4 pt-1 px-6 text-white">
+    <header className="sticky top-0 z-2 bg-neutral-900 dark:bg-mauve-800 pb-4 pt-1 px-6 text-white rounded-b-lg">
       <div className="flex flex-col justify-end gap-3">
         {onFilterClick && (
           <button

@@ -20,7 +20,7 @@ export function BudgetList({
   const custom = budgets.filter((b) => !b.isGeneral);
 
   return (
-    <div className="flex flex-col gap-4 px-4 py-4">
+    <div className="flex flex-col gap-4 py-4">
       {general && (
         <div>
           <h4 className="mb-2 text-sm font-medium text-neutral-500">General</h4>
@@ -42,7 +42,7 @@ export function BudgetList({
             <p>Todavía no creaste presupuestos personalizados</p>
           </div>
         ) : (
-          <div className="flex flex-col gap-3">
+          <div className="grid gap-3 md:grid-cols-2">
             {custom.map((budget) => (
               <BudgetCard
                 key={budget.id}

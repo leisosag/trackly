@@ -74,8 +74,10 @@ function App() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-4xl md:w-[calc(100%_-_3rem)] md:pt-6">
-        <MonthSelector />
+      <div className="mx-auto max-w-4xl px-4 pt-4 md:w-[calc(100%_-_3rem)] md:pt-6">
+        <MonthSelector
+          className={activeSection === 'budgets' ? 'rounded-b-lg' : undefined}
+        />
 
         {activeSection === 'movements' && <MovementsPage />}
 

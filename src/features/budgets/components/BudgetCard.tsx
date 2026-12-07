@@ -42,11 +42,11 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
 
   return (
     <div className="flex w-full flex-col gap-2 rounded-xl bg-neutral-50 dark:bg-mauve-800 p-4 text-left">
-      <div className="flex items-center justify-between">
-        <p className="font-medium text-neutral-900 dark:text-mauve-50">
+      <div className="flex items-start justify-between gap-3">
+        <p className="min-w-0 wrap-anywhere font-medium text-neutral-900 dark:text-mauve-50">
           {budget.name}
         </p>
-        <span className={cn('text-xs font-medium', STATUS_TEXT_COLORS[status])}>
+        <span className={cn('shrink-0 text-right text-xs font-medium', STATUS_TEXT_COLORS[status])}>
           {STATUS_LABELS[status]}
         </span>
       </div>
@@ -58,7 +58,7 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
         />
       </div>
 
-      <div className="flex justify-between text-sm text-neutral-500 dark:text-mauve-400">
+      <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm text-neutral-500 dark:text-mauve-400">
         <span>{formatCurrency(spent)} gastado</span>
         <span>{formatCurrency(remaining)} restante</span>
       </div>
@@ -67,7 +67,7 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
         Asignado: {formatCurrency(budget.amount)} · {Math.round(percentage)}%
       </p>
 
-      <div className="grid grid-cols-2 gap-2 pt-1 sm:flex sm:justify-end">
+      <div className="mt-auto grid grid-cols-2 gap-2 pt-1 sm:flex sm:justify-end">
         {!budget.isGeneral && (
           <button
             type="button"
@@ -98,7 +98,9 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
         title={`Movimientos de ${budget.name}`}
         className="dark:bg-mauve-950"
       >
-        <MovementList movements={budgetMovements} />
+        <div className="px-4">
+          <MovementList movements={budgetMovements} />
+        </div>
       </Modal>
     </div>
   );

@@ -10,7 +10,7 @@ function formatMonthLabel(date: Date): string {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-export function MonthSelector() {
+export function MonthSelector({ className }: { className?: string }) {
   const {
     selectedDate,
     goToPreviousMonth,
@@ -20,7 +20,12 @@ export function MonthSelector() {
   } = useSelectedMonth();
 
   return (
-    <div className="flex items-center justify-between bg-neutral-900 px-4 py-2 dark:bg-mauve-800">
+    <div
+      className={cn(
+        'flex items-center justify-between bg-neutral-900 px-4 py-2 dark:bg-mauve-800 rounded-t-lg',
+        className,
+      )}
+    >
       <div className="invisible w-[47px]"></div>
       <div className="flex items-center justify-center gap-2">
         <button

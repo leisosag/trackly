@@ -141,7 +141,7 @@ export function CreditCardsPage() {
 
   return (
     <>
-      <header className="sticky top-0 z-2 bg-neutral-900 dark:bg-mauve-800 py-4 px-6 text-white">
+      <header className="sticky top-0 z-2 bg-neutral-900 dark:bg-mauve-800 py-4 px-6 text-white rounded-b-lg">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-base text-neutral-400">
@@ -207,7 +207,7 @@ export function CreditCardsPage() {
           groups.map(
             ({ card, movements: groupMovements, total: cardTotal }) => (
               <div key={card.id}>
-                <div className="flex items-center justify-between px-4 pt-4 pb-1">
+                <div className="flex items-center justify-between pt-4 pb-1">
                   <h4 className="text-sm font-medium text-neutral-500">
                     {card.name}
                   </h4>

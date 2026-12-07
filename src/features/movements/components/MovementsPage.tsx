@@ -73,7 +73,7 @@ export function MovementsPage() {
         />
       )}
 
-      <main className="pb-24">
+      <main className="pb-24 md:pb-40">
         <MovementList
           movements={displayedMovements}
           onMovementClick={(movement) =>

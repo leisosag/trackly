@@ -42,7 +42,7 @@ function MonthlyBudgetsPage() {
 
   return (
     <>
-      <main className="pb-24">
+      <main className="pb-24 md:pb-40">
         <BudgetList
           budgets={budgets}
           movements={movements}

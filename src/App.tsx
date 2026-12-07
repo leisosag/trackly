@@ -74,13 +74,15 @@ function App() {
         </div>
       </div>
 
-      <MonthSelector />
+      <div className="mx-auto max-w-4xl md:w-[calc(100%_-_3rem)] md:pt-6">
+        <MonthSelector />
 
-      {activeSection === 'movements' && <MovementsPage />}
+        {activeSection === 'movements' && <MovementsPage />}
 
-      {activeSection === 'budgets' && <BudgetsPage />}
+        {activeSection === 'budgets' && <BudgetsPage />}
 
-      {activeSection === 'credit-cards' && <CreditCardsPage />}
+        {activeSection === 'credit-cards' && <CreditCardsPage />}
+      </div>
 
       <BottomNav
         items={NAV_ITEMS}

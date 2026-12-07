@@ -161,7 +161,7 @@ pnpm lint         # ESLint
 | --- | --- | --- | --- |
 | Imprescindible | Hecho | Auditar el estado inicial | Inventario de stack, persistencia y componentes. Comparación local a 390 px y 1280 px, con build, lint y pruebas como referencia. |
 | Imprescindible | Hecho en local | Demo navegable | El enlace abre con ingresos, gastos, presupuestos en distintos estados y tarjetas con cuotas. Crear, editar y restablecer en la demo conserva intactos los datos personales. Falta verificar el despliegue. |
-| Imprescindible | Pendiente | Layout desktop | Contenido con ancho legible, navegación adaptada y presupuestos organizados en columnas cuando haya espacio. Revisar 768, 1024, 1280 y 1440 px con datos ficticios. |
+| Imprescindible | Parcial | Layout desktop | El selector y las tres secciones comparten un contenedor centrado de hasta 56 rem desde 768 px. Alineación verificada a 390, 768, 1024, 1280 y 1440 px. Pendientes la grilla de presupuestos y la ubicación del botón de alta. |
 | Imprescindible | Parcial | Navegación y diálogos accesibles | La navegación mobile ya muestra etiquetas, estado activo y objetivos de al menos 48 px de alto. Falta verificar Tab, Escape y retorno de foco en formularios y modales anidados. |
 | Imprescindible | Pendiente | Integridad y calidad de base | Resolver los seis errores iniciales de lint. Verificar compras cerca del cierre y edición de cuotas sin escrituras parciales. Definir recuperación ante datos locales inválidos sin destruir el original. |
 | Imprescindible | Pendiente | Contraste y legibilidad | Medir los pares de texto y fondo en ambos temas. Corregir los que estén por debajo de WCAG AA y verificar estados que dependen del color. |

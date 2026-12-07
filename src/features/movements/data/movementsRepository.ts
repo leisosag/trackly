@@ -1,15 +1,14 @@
 import type { Movement } from '../types';
+import { readFinanceData, writeFinanceData } from '@/shared/data/financeStorage';
 
 const STORAGE_KEY = 'movements';
 
 function readAll(): Movement[] {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) return [];
-  return JSON.parse(raw) as Movement[];
+  return readFinanceData(STORAGE_KEY) ?? [];
 }
 
 function writeAll(movements: Movement[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(movements));
+  writeFinanceData(STORAGE_KEY, movements);
 }
 
 export const movementsRepository = {

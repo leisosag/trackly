@@ -1,16 +1,15 @@
 import type { CreditCard } from '../types';
 import { dateToPeriod } from '@/shared/utils';
+import { readFinanceData, writeFinanceData } from '@/shared/data/financeStorage';
 
 const STORAGE_KEY = 'creditCards';
 
 function readAll(): CreditCard[] {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) return [];
-  return JSON.parse(raw) as CreditCard[];
+  return readFinanceData(STORAGE_KEY) ?? [];
 }
 
 function writeAll(cards: CreditCard[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+  writeFinanceData(STORAGE_KEY, cards);
 }
 
 export const creditCardsRepository = {

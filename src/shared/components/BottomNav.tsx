@@ -15,7 +15,7 @@ interface BottomNavProps {
 
 export function BottomNav({ items, activeId, onSelect }: BottomNavProps) {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-5 flex items-center justify-start md:justify-around align-center gap-4 md:gap-0 border-t border-neutral-200 bg-white pl-4 pr-0 md:px-2 py-6 md:pb-4 md:py-8 dark:border-mauve-700 dark:bg-mauve-800">
+    <nav aria-label="Secciones de Trackly" className="fixed inset-x-0 bottom-0 z-5 grid grid-cols-3 place-items-center border-t border-neutral-200 bg-white px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:py-4 dark:border-mauve-700 dark:bg-mauve-800">
       {items.map((item) => {
         const ItemIcon = item.icon;
         const isActive = item.id === activeId;
@@ -24,16 +24,17 @@ export function BottomNav({ items, activeId, onSelect }: BottomNavProps) {
           <button
             key={item.id}
             type="button"
+            aria-current={isActive ? 'page' : undefined}
             onClick={() => onSelect(item.id)}
             className={cn(
-              'flex flex-col items-center gap-1 rounded-lg text-xs font-medium hover:cursor-pointer px-2',
+              'flex min-h-12 w-full max-w-36 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 text-xs font-medium focus-visible:outline-2',
               isActive
                 ? 'text-neutral-900 dark:text-cyan-300'
-                : 'text-neutral-400 dark:text-mauve-400',
+                : 'text-neutral-600 dark:text-mauve-400',
             )}
           >
-            <ItemIcon size={26} weight={isActive ? 'fill' : 'regular'} />
-            <span className="hidden md:block">{item.label}</span>
+            <ItemIcon aria-hidden="true" size={24} weight={isActive ? 'fill' : 'regular'} />
+            <span>{item.label}</span>
           </button>
         );
       })}

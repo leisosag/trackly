@@ -1,4 +1,5 @@
 import type { Budget } from '../types';
+import { readFinanceData, writeFinanceData } from '@/shared/data/financeStorage';
 
 const STORAGE_KEY = 'budgets';
 const MONTHLY_STORAGE_KEY = 'budgetsByMonth';
@@ -6,7 +7,7 @@ const MONTHLY_STORAGE_KEY = 'budgetsByMonth';
 type MonthlyBudgets = Record<string, Budget[]>;
 
 function readMonthly(): MonthlyBudgets {
-  return JSON.parse(localStorage.getItem(MONTHLY_STORAGE_KEY) ?? '{}') as MonthlyBudgets;
+  return readFinanceData(MONTHLY_STORAGE_KEY) ?? {};
 }
 
 function readAll(month?: string): Budget[] {
@@ -21,17 +22,15 @@ function readAll(month?: string): Budget[] {
     writeAll(budgets, month);
     return budgets;
   }
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) return [];
-  return JSON.parse(raw) as Budget[];
+  return readFinanceData(STORAGE_KEY) ?? [];
 }
 
 function writeAll(budgets: Budget[], month?: string): void {
   if (month) {
-    localStorage.setItem(MONTHLY_STORAGE_KEY, JSON.stringify({ ...readMonthly(), [month]: budgets }));
+    writeFinanceData(MONTHLY_STORAGE_KEY, { ...readMonthly(), [month]: budgets });
     return;
   }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(budgets));
+  writeFinanceData(STORAGE_KEY, budgets);
 }
 
 export const budgetsRepository = {

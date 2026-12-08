@@ -85,6 +85,33 @@ describe('movementsRepository', () => {
     expect(movementsRepository.getAll()).toHaveLength(1);
   });
 
+  it('recupera los datos de resumen de una compra guardada por la versión anterior', () => {
+    localStorage.setItem('creditCards', JSON.stringify([
+      { id: 'visa', name: 'Visa', closingDay: 15, isActive: true },
+    ]));
+    const purchase = {
+      id: 'saved-without-period',
+      categoryId: 'food',
+      description: 'Almacén',
+      date: new Date(2026, 6, 20, 12).toISOString(),
+      amount: 1500,
+      paymentMethodId: 'visa',
+    };
+    const debit = { ...purchase, id: 'debit-movement', paymentMethodId: 'debit' };
+    localStorage.setItem('movements', JSON.stringify([purchase, debit]));
+
+    const expected = [
+      {
+        ...purchase,
+        statementPeriod: '2026-08',
+        installment: { groupId: purchase.id, number: 1, total: 1 },
+      },
+      debit,
+    ];
+    expect(movementsRepository.getAll()).toEqual(expected);
+    expect(movementsRepository.getAll()).toEqual(expected);
+  });
+
   it('devuelve null al intentar actualizar un id inexistente', () => {
     const result = movementsRepository.update('id-fantasma', {
       categoryId: 'food',

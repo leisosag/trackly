@@ -1,10 +1,36 @@
-import type { Movement } from '../types';
+import type { Installment, Movement } from '../types';
+import { creditCardsRepository } from '@/features/credit-cards/data/creditCardsRepository';
+import { paymentMethodsSeed } from '@/features/payment-methods/data/paymentMethodsSeed';
 import { readFinanceData, writeFinanceData } from '@/shared/data/financeStorage';
+import { generateInstallments } from '@/shared/utils/generateInstallments';
 
 const STORAGE_KEY = 'movements';
 
+function completeCreditMovement(movement: Movement): Movement {
+  const { paymentMethodId, statementPeriod, installment, id } = movement;
+  if (
+    !paymentMethodId ||
+    statementPeriod !== undefined ||
+    installment ||
+    paymentMethodsSeed.some((method) => method.id === paymentMethodId)
+  ) {
+    return movement;
+  }
+
+  const card = creditCardsRepository.getAll().find(
+    (item) => item.id === paymentMethodId && item.isActive,
+  );
+  if (!card) return movement;
+
+  // Una conversión desde débito representa la compra completa en una sola cuota.
+  // Un identificador estable también permite abrir y editar registros previos.
+  const [purchase] = generateInstallments(movement, 1, card.closingDay, id);
+  return { ...purchase, id };
+}
+
 function readAll(): Movement[] {
-  return readFinanceData(STORAGE_KEY) ?? [];
+  // Recupera movimientos guardados con tarjeta pero sin datos de resumen.
+  return (readFinanceData(STORAGE_KEY) ?? []).map(completeCreditMovement);
 }
 
 function writeAll(movements: Movement[]): void {
@@ -37,12 +63,36 @@ export const movementsRepository = {
     return newMovements;
   },
 
+  replaceInstallmentGroup(
+    groupId: string,
+    replacements: (Omit<Movement, 'id'> & { installment: Installment })[],
+  ): Movement[] | null {
+    const all = readAll();
+    const previousIds = new Map<number, string>();
+    const otherMovements = all.filter(({ id, installment }) => {
+      if (installment?.groupId !== groupId) return true;
+      previousIds.set(installment.number, id);
+      return false;
+    });
+    if (previousIds.size === 0) return null;
+
+    const next = [
+      ...otherMovements,
+      ...replacements.map((movement) => ({
+        ...movement,
+        id: previousIds.get(movement.installment.number) ?? crypto.randomUUID(),
+      })),
+    ];
+    writeAll(next);
+    return next;
+  },
+
   update(id: string, updates: Omit<Movement, 'id'>): Movement | null {
     const all = readAll();
     const index = all.findIndex((m) => m.id === id);
     if (index === -1) return null;
 
-    const updated: Movement = { ...updates, id };
+    const updated = completeCreditMovement({ ...updates, id });
     const newAll = [...all];
     newAll[index] = updated;
     writeAll(newAll);

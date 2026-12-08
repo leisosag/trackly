@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMovements } from '../hooks/useMovements';
 import { useMovementFilters } from '../hooks/useMovementFilters';
@@ -7,7 +7,7 @@ import { MovementList } from './MovementList';
 import { FilteredSummary } from './FilteredSummary';
 import { MovementFilterModal } from './MovementFilterModal';
 import type { Movement, NewMovementInput } from '../types';
-import { Fab, Modal } from '@/shared/components';
+import { Fab, Modal, MonthSelector } from '@/shared/components';
 import { MovementForm } from '@/features/movement-form';
 import { useSelectedMonth } from '@/shared/context';
 import { filterMovementsByPeriod, applyMovementFilters } from '@/shared/utils';
@@ -15,6 +15,7 @@ import { filterMovementsByPeriod, applyMovementFilters } from '@/shared/utils';
 type FormState = { mode: 'create' } | { mode: 'edit'; movement: Movement };
 
 export function MovementsPage() {
+  const mainRef = useRef<HTMLElement>(null);
   const { movements, addMovement, updateMovement, removeMovement } =
     useMovements();
 
@@ -59,11 +60,14 @@ export function MovementsPage() {
 
   return (
     <>
-      <BalanceHeader
-        movements={monthlyMovements}
-        onFilterClick={openModal}
-        hasActiveFilters={hasActiveFilters}
-      />
+      <div className="sticky top-0 z-2">
+        <MonthSelector />
+        <BalanceHeader
+          movements={monthlyMovements}
+          onFilterClick={openModal}
+          hasActiveFilters={hasActiveFilters}
+        />
+      </div>
 
       {hasActiveFilters && (
         <FilteredSummary
@@ -73,7 +77,7 @@ export function MovementsPage() {
         />
       )}
 
-      <main className="pb-24 md:pb-40">
+      <main ref={mainRef} tabIndex={-1} className="pb-24 md:pb-40">
         <MovementList
           movements={displayedMovements}
           onMovementClick={(movement) =>
@@ -89,6 +93,7 @@ export function MovementsPage() {
 
       <Modal
         open={formState !== null}
+        fallbackFocusRef={mainRef}
         onOpenChange={(open) => !open && setFormState(null)}
         title={
           formState?.mode === 'edit' ? 'Editar movimiento' : 'Nuevo movimiento'

@@ -64,11 +64,11 @@ export function useMovements() {
     },
   ) {
     const group = movements.filter((m) => m.installment?.groupId === groupId);
-    if (group.length === 0) return;
+    if (group.length === 0) return false;
 
     const installmentsCount = group[0].installment!.total;
     const card = creditCardsRepository
-      .getAllOrCreateDefault()
+      .getAll()
       .find((c) => c.id === updates.paymentMethodId);
 
     const regenerated = generateInstallments(
@@ -78,14 +78,11 @@ export function useMovements() {
       groupId,
     );
 
-    const oldIds = group.map((m) => m.id);
-    movementsRepository.removeMany(oldIds);
-    const created = movementsRepository.createMany(regenerated);
+    const next = movementsRepository.replaceInstallmentGroup(groupId, regenerated);
+    if (!next) return false;
 
-    setMovements((prev) => [
-      ...prev.filter((m) => m.installment?.groupId !== groupId),
-      ...created,
-    ]);
+    setMovements(next);
+    return true;
   }
 
   // Elimina todas las cuotas de una compra (solo se dispara desde la cuota raíz).

@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Toaster } from 'sonner';
 import { MovementsPage } from './MovementsPage';
+import { CreditCardsPage } from '@/features/credit-cards';
 import { SelectedMonthProvider } from '@/shared/context';
 
 function seedMovements() {
@@ -141,6 +142,52 @@ describe('MovementsPage', () => {
     expect(
       await screen.findByText('Movimiento actualizado'),
     ).toBeInTheDocument();
+  });
+
+  it('al cambiar un gasto de débito a crédito, lo guarda una vez en el resumen de la tarjeta', async () => {
+    const movement = {
+      id: 'transfer-to-credit',
+      categoryId: 'food',
+      description: 'Compra del almacén',
+      amount: 1500,
+      date: new Date(2026, 6, 12, 12).toISOString(),
+      paymentMethodId: 'debit',
+    };
+    localStorage.setItem('movements', JSON.stringify([movement]));
+    localStorage.setItem('creditCards', JSON.stringify([{
+      id: 'visa',
+      name: 'Visa',
+      closingDay: 10,
+      isActive: true,
+      closingDayConfirmedPeriod: '2026-07',
+    }]));
+    const user = userEvent.setup();
+    const page = renderPage();
+
+    await user.click(screen.getByRole('button', { name: /Compra del almacén/ }));
+    await user.click(screen.getByRole('button', { name: 'Editar' }));
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Medio de pago' }), 'visa');
+    await user.click(screen.getByRole('button', { name: 'guardar' }));
+
+    expect(screen.queryByRole('button', { name: /Compra del almacén/ })).not.toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('movements')!)).toEqual([
+      expect.objectContaining({
+        ...movement,
+        paymentMethodId: 'visa',
+        statementPeriod: '2026-08',
+        installment: expect.objectContaining({ number: 1, total: 1 }),
+      }),
+    ]);
+
+    page.unmount();
+    render(
+      <SelectedMonthProvider>
+        <CreditCardsPage />
+      </SelectedMonthProvider>,
+    );
+    expect(screen.queryByRole('button', { name: /Compra del almacén/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Mes siguiente' }));
+    expect(screen.getByRole('button', { name: /Compra del almacén.*Cuota 1\/1/ })).toBeInTheDocument();
   });
 
   it('permite eliminar un movimiento mediante el modal de confirmación', async () => {

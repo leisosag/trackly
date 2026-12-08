@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useMovements } from './useMovements';
 
@@ -78,27 +78,72 @@ describe('useMovements', () => {
     });
 
     const groupId = result.current.movements[0].installment!.groupId;
-
-    act(() => {
-      result.current.updateInstallmentGroup(groupId, {
-        categoryId: 'leisure',
-        amount: 150,
-        date: '2026-08-10T10:00:00.000Z',
-        paymentMethodId: 'default-card',
+    const ids = result.current.movements.map(({ id }) => id);
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    try {
+      act(() => {
+        result.current.updateInstallmentGroup(groupId, {
+          categoryId: 'leisure',
+          amount: 150,
+          date: '2026-08-16T10:00:00.000Z',
+          paymentMethodId: 'default-card',
+        });
       });
-    });
 
+      expect(setItem).toHaveBeenCalledExactlyOnceWith(
+        'movements',
+        JSON.stringify(result.current.movements),
+      );
+    } finally {
+      setItem.mockRestore();
+    }
+
+    expect(result.current.movements.map(({ id }) => id)).toEqual(ids);
+    expect(result.current.movements.map(({ statementPeriod }) => statementPeriod))
+      .toEqual(['2026-09', '2026-10', '2026-11']);
     expect(result.current.movements).toHaveLength(3);
     expect(
       result.current.movements.every(
         (m) =>
           m.categoryId === 'leisure' &&
           m.amount === 150 &&
-          m.date === '2026-08-10T10:00:00.000Z' &&
+          m.date === '2026-08-16T10:00:00.000Z' &&
           m.installment?.groupId === groupId &&
           m.installment?.total === 3,
       ),
     ).toBe(true);
+  });
+
+  it('mantiene las cuotas originales cuando falla la escritura y permite reintentar', () => {
+    const { result } = renderHook(() => useMovements());
+    const purchase = {
+      categoryId: 'shopping',
+      amount: 100,
+      date: '2026-07-05T10:00:00.000Z',
+      paymentMethodId: 'default-card',
+    };
+    act(() => result.current.addMovement({ ...purchase, installmentsCount: 3 }));
+    const original = result.current.movements;
+    const groupId = original[0].installment!.groupId;
+    const updates = { ...purchase, amount: 200 };
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+      throw new DOMException('Almacenamiento lleno', 'QuotaExceededError');
+    });
+    try {
+      expect(() => act(() => {
+        result.current.updateInstallmentGroup(groupId, updates);
+      })).toThrow('Almacenamiento lleno');
+      expect(result.current.movements).toBe(original);
+      expect(localStorage.getItem('movements')).toBe(JSON.stringify(original));
+
+      act(() => { result.current.updateInstallmentGroup(groupId, updates); });
+      expect(result.current.movements).toEqual(original.map((movement) => ({
+        ...movement,
+        amount: 200,
+      })));
+    } finally {
+      setItem.mockRestore();
+    }
   });
 
   it('updateInstallmentGroup no afecta movimientos de otros grupos o sin cuotas', () => {

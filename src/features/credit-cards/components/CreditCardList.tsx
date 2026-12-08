@@ -33,7 +33,7 @@ export function CreditCardList({ cards, onCardClick }: CreditCardListProps) {
               <p className="font-medium text-neutral-900 dark:text-mauve-50">
                 {card.name}
               </p>
-              <p className="text-xs text-neutral-400 dark:text-mauve-500">
+              <p className="text-xs text-neutral-600 dark:text-mauve-300">
                 Cierre día {card.closingDay}
                 {!card.isActive && ' · Desactivada'}
               </p>

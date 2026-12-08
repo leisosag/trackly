@@ -15,7 +15,7 @@ export function PaymentMethodSelect({
   const paymentMethods = getPaymentMethods();
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2.5">
+    <div className="flex items-center gap-2 rounded-lg border border-neutral-500 px-3 py-2.5 dark:border-mauve-400">
       <CreditCardIcon
         size={18}
         className="shrink-0 text-neutral-400 dark:text-mauve-400"

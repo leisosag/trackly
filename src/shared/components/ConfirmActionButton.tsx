@@ -30,7 +30,7 @@ const VARIANT_CONFIG: Record<Variant, VariantConfig> = {
     activeClasses:
       'bg-blue-600 text-white dark:bg-sky-500/15 dark:text-sky-300 dark:border dark:border-sky-400/20',
     idleClasses:
-      'hover:bg-blue-600 text-neutral-400 dark:text-white dark:hover:bg-sky-500/15 dark:hover:text-sky-300',
+      'text-neutral-700 hover:bg-blue-700 hover:text-white dark:text-white dark:hover:bg-sky-500/15 dark:hover:text-sky-300',
   },
   delete: {
     icon: TrashIcon,
@@ -38,9 +38,9 @@ const VARIANT_CONFIG: Record<Variant, VariantConfig> = {
     defaultLabel: 'Eliminar',
     defaultConfirmLabel: 'Sí, eliminar',
     activeClasses:
-      'bg-red-600 text-white dark:bg-rose-500/15 dark:text-rose-300 dark:border dark:border-rose-400/20',
+      'bg-red-700 text-white dark:bg-rose-500/15 dark:text-rose-300 dark:border dark:border-rose-400/20',
     idleClasses:
-      'text-red-600 dark:text-rose-400 hover:bg-red-50 dark:hover:bg-rose-400/10',
+      'text-red-700 dark:text-rose-400 hover:bg-red-50 dark:hover:bg-rose-400/10',
   },
   activate: {
     icon: PowerIcon,
@@ -48,9 +48,9 @@ const VARIANT_CONFIG: Record<Variant, VariantConfig> = {
     defaultLabel: 'Activar',
     defaultConfirmLabel: 'Sí, activar',
     activeClasses:
-      'bg-emerald-600 text-white dark:bg-emerald-500/15 dark:text-emerald-300 dark:border dark:border-emerald-400/20',
+      'bg-emerald-700 text-white dark:bg-emerald-500/15 dark:text-emerald-300 dark:border dark:border-emerald-400/20',
     idleClasses:
-      'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-400/10',
+      'text-emerald-800 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-400/10',
   },
 };
 
@@ -58,6 +58,7 @@ interface ConfirmActionButtonProps {
   variant: Variant;
   onConfirm: () => void;
   mode?: Mode;
+  toggleActive?: boolean;
   label?: string;
   confirmLabel?: string;
   iconOnly?: boolean;
@@ -70,6 +71,7 @@ export function ConfirmActionButton({
   variant,
   onConfirm,
   mode,
+  toggleActive,
   label,
   confirmLabel,
   iconOnly = false,
@@ -85,6 +87,7 @@ export function ConfirmActionButton({
 
   const [active, setActive] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const isActive = resolvedMode === 'toggle' ? (toggleActive ?? active) : active;
 
   function handleClick() {
     if (confirmVia === 'modal') {
@@ -93,7 +96,7 @@ export function ConfirmActionButton({
     }
 
     if (resolvedMode === 'toggle') {
-      setActive((prev) => !prev);
+      if (toggleActive === undefined) setActive((prev) => !prev);
       onConfirm();
       return;
     }
@@ -114,16 +117,16 @@ export function ConfirmActionButton({
     <>
       <button
         type="button"
-        aria-label={active ? resolvedConfirmLabel : resolvedLabel}
+        aria-label={isActive ? resolvedConfirmLabel : resolvedLabel}
         onClick={handleClick}
         className={cn(
           'flex items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium hover:cursor-pointer border',
-          active ? config.activeClasses : config.idleClasses,
+          isActive ? config.activeClasses : config.idleClasses,
           className,
         )}
       >
         <Icon size={16} />
-        {!iconOnly && (active ? resolvedConfirmLabel : resolvedLabel)}
+        {!iconOnly && (isActive ? resolvedConfirmLabel : resolvedLabel)}
       </button>
 
       {confirmVia === 'modal' && (
@@ -131,28 +134,24 @@ export function ConfirmActionButton({
           open={modalOpen}
           onOpenChange={setModalOpen}
           title={resolvedLabel}
+          description={confirmMessage}
           level={3}
         >
-          <div className="flex flex-col gap-4">
-            <p className="text-sm text-neutral-600 dark:text-mauve-300">
-              {confirmMessage}
-            </p>
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                className="rounded-xl px-3 py-1.5 text-sm font-medium text-neutral-500 dark:text-mauve-300 hover:bg-neutral-100 dark:hover:bg-mauve-700/40 hover:cursor-pointer"
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                onClick={handleModalConfirm}
-                className="rounded-xl bg-red-600 dark:bg-rose-500/15 dark:text-rose-300 dark:border dark:border-rose-400/20 px-3 py-1.5 text-sm font-medium text-white hover:cursor-pointer"
-              >
-                {resolvedConfirmLabel}
-              </button>
-            </div>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              className="rounded-xl px-3 py-1.5 text-sm font-medium text-neutral-600 dark:text-mauve-300 hover:bg-neutral-100 dark:hover:bg-mauve-700/40 hover:cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              onClick={handleModalConfirm}
+              className="rounded-xl bg-red-700 dark:bg-rose-500/15 dark:text-rose-300 dark:border dark:border-rose-400/20 px-3 py-1.5 text-sm font-medium text-white hover:cursor-pointer"
+            >
+              {resolvedConfirmLabel}
+            </button>
           </div>
         </Modal>
       )}

@@ -111,6 +111,38 @@ describe('MovementForm', () => {
     expect(screen.getByLabelText(/descripción/i)).toHaveValue('Supermercado');
   });
 
+  it('mantiene Editando y los campos habilitados después de cambiar de categoría', async () => {
+    const user = userEvent.setup();
+    render(
+      <MovementForm
+        mode="edit"
+        initialMovement={{
+          id: '1',
+          categoryId: 'food',
+          amount: 1500,
+          description: 'Supermercado',
+          date: '2026-07-01T10:00:00.000Z',
+          paymentMethodId: 'debit',
+        }}
+        onSubmit={() => {}}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Editar' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Volver a elegir categoría' }),
+    );
+    await user.click(screen.getByRole('button', { name: 'Transporte' }));
+
+    const editing = screen.getByRole('button', { name: 'Editando' });
+    expect(editing).toHaveClass('bg-blue-600');
+    expect(screen.getByLabelText(/descripción/i)).toBeEnabled();
+
+    await user.click(editing);
+    expect(screen.getByRole('button', { name: 'Editar' })).toBeInTheDocument();
+    expect(screen.getByLabelText(/descripción/i)).toBeDisabled();
+  });
+
   it('en modo edición, llama a onSubmit con los datos modificados', async () => {
     const user = userEvent.setup();
     const handleSubmit = vi.fn();

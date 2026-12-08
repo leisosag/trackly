@@ -58,6 +58,7 @@ interface ConfirmActionButtonProps {
   variant: Variant;
   onConfirm: () => void;
   mode?: Mode;
+  toggleActive?: boolean;
   label?: string;
   confirmLabel?: string;
   iconOnly?: boolean;
@@ -70,6 +71,7 @@ export function ConfirmActionButton({
   variant,
   onConfirm,
   mode,
+  toggleActive,
   label,
   confirmLabel,
   iconOnly = false,
@@ -85,6 +87,7 @@ export function ConfirmActionButton({
 
   const [active, setActive] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const isActive = resolvedMode === 'toggle' ? (toggleActive ?? active) : active;
 
   function handleClick() {
     if (confirmVia === 'modal') {
@@ -93,7 +96,7 @@ export function ConfirmActionButton({
     }
 
     if (resolvedMode === 'toggle') {
-      setActive((prev) => !prev);
+      if (toggleActive === undefined) setActive((prev) => !prev);
       onConfirm();
       return;
     }
@@ -114,16 +117,16 @@ export function ConfirmActionButton({
     <>
       <button
         type="button"
-        aria-label={active ? resolvedConfirmLabel : resolvedLabel}
+        aria-label={isActive ? resolvedConfirmLabel : resolvedLabel}
         onClick={handleClick}
         className={cn(
           'flex items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium hover:cursor-pointer border',
-          active ? config.activeClasses : config.idleClasses,
+          isActive ? config.activeClasses : config.idleClasses,
           className,
         )}
       >
         <Icon size={16} />
-        {!iconOnly && (active ? resolvedConfirmLabel : resolvedLabel)}
+        {!iconOnly && (isActive ? resolvedConfirmLabel : resolvedLabel)}
       </button>
 
       {confirmVia === 'modal' && (

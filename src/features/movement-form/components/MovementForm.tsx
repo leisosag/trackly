@@ -196,6 +196,7 @@ export function MovementForm({
             )}
             <ConfirmActionButton
               variant="edit"
+              toggleActive={enableFields}
               onConfirm={handleEnableFields}
             />
           </div>

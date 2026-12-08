@@ -1,4 +1,4 @@
-import type { Movement } from '@/features/movements';
+import type { Installment, Movement } from '@/features/movements';
 import { getStatementPeriod, addPeriodMonths } from './statementPeriod';
 
 type BaseMovementInput = Omit<
@@ -18,7 +18,7 @@ export function generateInstallments(
   installmentsCount: number,
   closingDay: number,
   groupId: string = crypto.randomUUID(),
-): Omit<Movement, 'id'>[] {
+): (BaseMovementInput & { statementPeriod: string; installment: Installment })[] {
   const firstPeriod = getStatementPeriod(new Date(base.date), closingDay);
 
   return Array.from({ length: installmentsCount }, (_, i) => ({

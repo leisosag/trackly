@@ -96,7 +96,7 @@ export function CategoryMultiSelect({
         return (
           <div key={type}>
             {showGroupHeaders && (
-              <h4 className="mb-2 text-sm font-medium text-neutral-500">
+              <h4 className="mb-2 text-sm font-medium text-neutral-600 dark:text-mauve-300">
                 {GROUP_LABELS[type]}
               </h4>
             )}

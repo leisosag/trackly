@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMovements } from '@/features/movements';
 import { BudgetForm } from '@/features/budget-form';
-import { Fab, Modal } from '@/shared/components';
+import { Fab, Modal, MonthSelector } from '@/shared/components';
 import type { Budget } from '../types';
 import { useBudgets } from '../hooks/useBudgets';
 import { BudgetList } from './BudgetList';
@@ -13,10 +13,16 @@ type FormState = { mode: 'create' } | { mode: 'edit'; budget: Budget };
 
 export function BudgetsPage() {
   const { selectedDate } = useSelectedMonth();
-  return <MonthlyBudgetsPage key={dateToPeriod(selectedDate)} />;
+  return (
+    <>
+      <MonthSelector className="sticky top-0 z-2 rounded-b-lg" />
+      <MonthlyBudgetsPage key={dateToPeriod(selectedDate)} />
+    </>
+  );
 }
 
 function MonthlyBudgetsPage() {
+  const mainRef = useRef<HTMLElement>(null);
   const { movements } = useMovements();
   const { budgets, addBudget, updateBudget, removeBudget } = useBudgets();
 
@@ -42,7 +48,7 @@ function MonthlyBudgetsPage() {
 
   return (
     <>
-      <main className="pb-24 md:pb-40">
+      <main ref={mainRef} tabIndex={-1} className="pb-24 md:pb-40">
         <BudgetList
           budgets={budgets}
           movements={movements}
@@ -57,6 +63,7 @@ function MonthlyBudgetsPage() {
 
       <Modal
         open={formState !== null}
+        fallbackFocusRef={mainRef}
         onOpenChange={(open) => !open && setFormState(null)}
         title={
           formState?.mode === 'edit'

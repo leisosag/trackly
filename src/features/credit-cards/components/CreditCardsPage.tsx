@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   GearSixIcon,
   PlusIcon,
@@ -22,7 +22,7 @@ import {
   filterMovementsByCategories,
   formatMovementFiltersDescription,
 } from '@/shared/utils';
-import { Modal } from '@/shared/components';
+import { Modal, MonthSelector } from '@/shared/components';
 import { CreditCardForm } from './CreditCardForm';
 import { CreditCardList } from './CreditCardList';
 import { CreditCardFilterModal } from './CreditCardFilterModal';
@@ -33,6 +33,7 @@ import { MovementForm } from '@/features/movement-form';
 type FormState = { mode: 'create' } | { mode: 'edit'; card: CreditCard };
 
 export function CreditCardsPage() {
+  const mainRef = useRef<HTMLElement>(null);
   const { movements, updateInstallmentGroup, removeInstallmentGroup } =
     useMovements();
   const { selectedDate } = useSelectedMonth();
@@ -43,6 +44,7 @@ export function CreditCardsPage() {
   const [movementFormState, setMovementFormState] = useState<{
     movement: Movement;
   } | null>(null);
+  const [purchaseError, setPurchaseError] = useState('');
   const [categoryFilterOpen, setCategoryFilterOpen] = useState(false);
   const [filterCategoryIds, setFilterCategoryIds] = useState<string[]>([]);
 
@@ -118,17 +120,31 @@ export function CreditCardsPage() {
       );
       return;
     }
+    setPurchaseError('');
     setMovementFormState({ movement });
   }
 
   function handleInstallmentUpdate(groupId: string, input: NewMovementInput) {
-    updateInstallmentGroup(groupId, {
-      categoryId: input.categoryId,
-      description: input.description,
-      amount: input.amount,
-      date: input.date,
-      paymentMethodId: input.paymentMethodId!,
-    });
+    try {
+      const saved = updateInstallmentGroup(groupId, {
+        categoryId: input.categoryId,
+        description: input.description,
+        amount: input.amount,
+        date: input.date,
+        paymentMethodId: input.paymentMethodId!,
+      });
+      if (!saved) {
+        setPurchaseError(
+          'La compra ya no está disponible. Cerrá el formulario y volvé a consultar el resumen.',
+        );
+        return;
+      }
+    } catch {
+      setPurchaseError(
+        'No se pudo guardar la compra. Podés reintentar sin perder lo que ingresaste.',
+      );
+      return;
+    }
     setMovementFormState(null);
     toast.success('Compra actualizada');
   }
@@ -141,45 +157,48 @@ export function CreditCardsPage() {
 
   return (
     <>
-      <header className="sticky top-0 z-2 bg-neutral-900 dark:bg-mauve-800 py-4 px-6 text-white rounded-b-lg">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-base text-neutral-400">
-              Resumen de {formatPeriodLabel(period)}
-            </p>
-            <p
-              data-testid="credit-cards-total"
-              className="text-3xl font-semibold dark:text-cyan-300"
-            >
-              {formatCurrency(total)}
-            </p>
-          </div>
+      <div className="sticky top-0 z-2">
+        <MonthSelector />
+        <header className="bg-neutral-900 dark:bg-mauve-800 py-4 px-6 text-white rounded-b-lg">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-base text-neutral-400">
+                Resumen de {formatPeriodLabel(period)}
+              </p>
+              <p
+                data-testid="credit-cards-total"
+                className="text-3xl font-semibold dark:text-cyan-300"
+              >
+                {formatCurrency(total)}
+              </p>
+            </div>
 
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setCategoryFilterOpen(true)}
-              aria-label="Filtrar por categoría"
-              className="rounded-full p-2 text-neutral-400 hover:cursor-pointer hover:bg-white/10 hover:text-white"
-            >
-              <FunnelIcon
-                size={20}
-                weight={hasActiveCategoryFilter ? 'fill' : 'regular'}
-                className={hasActiveCategoryFilter ? 'dark:text-cyan-300' : ''}
-              />
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setCategoryFilterOpen(true)}
+                aria-label="Filtrar por categoría"
+                className="rounded-full p-2 text-neutral-400 hover:cursor-pointer hover:bg-white/10 hover:text-white"
+              >
+                <FunnelIcon
+                  size={20}
+                  weight={hasActiveCategoryFilter ? 'fill' : 'regular'}
+                  className={hasActiveCategoryFilter ? 'dark:text-cyan-300' : ''}
+                />
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setManageOpen(true)}
-              aria-label="Gestionar tarjetas"
-              className="rounded-full p-2 text-neutral-400 hover:cursor-pointer hover:bg-white/10 hover:text-white"
-            >
-              <GearSixIcon size={20} />
-            </button>
+              <button
+                type="button"
+                onClick={() => setManageOpen(true)}
+                aria-label="Gestionar tarjetas"
+                className="rounded-full p-2 text-neutral-400 hover:cursor-pointer hover:bg-white/10 hover:text-white"
+              >
+                <GearSixIcon size={20} />
+              </button>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
       {hasActiveCategoryFilter && (
         <div className="flex items-center justify-between gap-2 bg-neutral-100 dark:bg-mauve-900 px-4 py-3 text-sm">
@@ -200,7 +219,7 @@ export function CreditCardsPage() {
         </div>
       )}
 
-      <main className="flex flex-col gap-4 pb-24">
+      <main ref={mainRef} tabIndex={-1} className="flex flex-col gap-4 pb-24">
         {activeCards.length === 0 ? (
           <MovementList movements={[]} />
         ) : (
@@ -274,9 +293,18 @@ export function CreditCardsPage() {
 
       <Modal
         open={movementFormState !== null}
+        fallbackFocusRef={mainRef}
         onOpenChange={(open) => !open && setMovementFormState(null)}
         title="Editar compra"
       >
+        {purchaseError && (
+          <p
+            role="alert"
+            className="sticky top-0 z-1 mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-mauve-900 dark:text-rose-300"
+          >
+            {purchaseError}
+          </p>
+        )}
         {movementFormState &&
           (() => {
             const total = movementFormState.movement.installment?.total ?? 1;

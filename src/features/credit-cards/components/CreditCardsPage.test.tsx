@@ -116,7 +116,7 @@ describe('CreditCardsPage', () => {
       </SelectedMonthProvider>,
     );
 
-    expect(screen.getByText(/Julio de 2026/)).toBeInTheDocument();
+    expect(screen.getByText('Resumen de Julio de 2026')).toBeInTheDocument();
   });
 
   it('agrupa los movimientos por tarjeta, mostrando el nombre de cada una como encabezado', () => {
@@ -368,6 +368,36 @@ describe('CreditCardsPage', () => {
 
     expect(await screen.findByText('Compra actualizada')).toBeInTheDocument();
     expect(screen.getByTestId('credit-cards-total')).toHaveTextContent('200');
+  });
+
+  it('mantiene el formulario abierto y permite reintentar si falla el guardado', async () => {
+    seedMovements();
+    const user = userEvent.setup();
+    renderPage();
+
+    await user.click(screen.getByText('Comida'));
+    await user.click(screen.getByRole('button', { name: 'Editar' }));
+    const description = screen.getByRole('textbox', { name: 'Descripción del movimiento' });
+    await user.clear(description);
+    await user.type(description, 'Compra corregida');
+    const saved = localStorage.getItem('movements');
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+      throw new DOMException('Almacenamiento lleno', 'QuotaExceededError');
+    });
+
+    try {
+      await user.click(screen.getByRole('button', { name: 'guardar' }));
+      expect(screen.getByRole('alert')).toHaveTextContent('No se pudo guardar la compra');
+      expect(description).toHaveValue('Compra corregida');
+      expect(localStorage.getItem('movements')).toBe(saved);
+      expect(screen.queryByText('Compra actualizada')).not.toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'guardar' }));
+      expect(await screen.findByText('Compra actualizada')).toBeInTheDocument();
+      expect(screen.getByText('Compra corregida')).toBeInTheDocument();
+    } finally {
+      setItem.mockRestore();
+    }
   });
 
   it('permite eliminar la cuota raíz mediante el modal de confirmación', async () => {

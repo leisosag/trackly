@@ -25,9 +25,9 @@ const STATUS_BAR_COLORS: Record<BudgetProgress['status'], string> = {
 };
 
 const STATUS_TEXT_COLORS: Record<BudgetProgress['status'], string> = {
-  ok: 'text-emerald-600 dark:text-emerald-400',
-  warning: 'text-amber-600 dark:text-amber-400',
-  exceeded: 'text-red-600 dark:text-rose-400',
+  ok: 'text-emerald-800 dark:text-emerald-400',
+  warning: 'text-amber-800 dark:text-amber-400',
+  exceeded: 'text-red-700 dark:text-rose-400',
 };
 
 export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
@@ -58,12 +58,12 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
         />
       </div>
 
-      <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm text-neutral-500 dark:text-mauve-400">
+      <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm text-neutral-600 dark:text-mauve-300">
         <span>{formatCurrency(spent)} gastado</span>
         <span>{formatCurrency(remaining)} restante</span>
       </div>
 
-      <p className="text-xs text-neutral-400 dark:text-mauve-500">
+      <p className="text-xs text-neutral-600 dark:text-mauve-300">
         Asignado: {formatCurrency(budget.amount)} · {Math.round(percentage)}%
       </p>
 

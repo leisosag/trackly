@@ -1,6 +1,6 @@
 # Trackly
 
-Aplicación web de finanzas personales para registrar ingresos y gastos, definir presupuestos mensuales y seguir compras en cuotas según el cierre de cada tarjeta. [Versión publicada](https://trackly-zeta-woad.vercel.app/)
+Aplicación web de finanzas personales para registrar ingresos y gastos, definir presupuestos mensuales y seguir compras en cuotas según el cierre de cada tarjeta. [Abrir la demo](https://trackly-zeta-woad.vercel.app/?demo=1)
 
 ## Ejecutar en local
 

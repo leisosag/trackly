@@ -9,7 +9,6 @@ import { MovementsPage } from '@/features/movements';
 import {
   BottomNav,
   ConfirmActionButton,
-  MonthSelector,
   type NavItem,
 } from '@/shared/components';
 import { BudgetsPage } from '@/features/budgets';
@@ -75,10 +74,6 @@ function App() {
       </div>
 
       <div className="content-frame pt-4 md:pt-6">
-        <MonthSelector
-          className={activeSection === 'budgets' ? 'rounded-b-lg' : undefined}
-        />
-
         {activeSection === 'movements' && <MovementsPage />}
 
         {activeSection === 'budgets' && <BudgetsPage />}

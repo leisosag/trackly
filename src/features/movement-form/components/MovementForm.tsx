@@ -218,7 +218,7 @@ export function MovementForm({
             }
           />
           {lockPaymentMethod && (
-            <p className="px-1 text-xs text-neutral-400 dark:text-mauve-500">
+            <p className="px-1 text-xs text-neutral-600 dark:text-mauve-300">
               El medio de pago no se puede modificar en una compra en cuotas.
             </p>
           )}

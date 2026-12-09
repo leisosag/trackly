@@ -44,8 +44,7 @@ export function Modal({
         />
         <Dialog.Content
           className={cn(
-            'fixed bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto rounded-t-2xl bg-white dark:bg-mauve-800 p-4 sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl',
-            '[&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-cyan-800 dark:[&_:focus-visible]:outline-cyan-300',
+            'fixed bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto rounded-t-2xl bg-panel dark:bg-mauve-800 p-4 sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl',
             z.content,
             className,
           )}
@@ -72,14 +71,14 @@ export function Modal({
           }}
         >
           <div className="mb-4 flex items-center justify-between">
-            <Dialog.Title className="text-lg font-semibold text-neutral-900 dark:text-mauve-50">
+            <Dialog.Title className="text-lg font-semibold text-ink dark:text-mauve-50">
               {title}
             </Dialog.Title>
             <Dialog.Close asChild>
               <button
                 type="button"
                 aria-label="Cerrar"
-                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-neutral-600 hover:bg-neutral-100 dark:text-mauve-50 dark:hover:bg-mauve-700/40"
+                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-secondary hover:bg-subtle dark:text-mauve-50 dark:hover:bg-mauve-700/40"
               >
                 <XIcon size={20} />
               </button>
@@ -87,7 +86,7 @@ export function Modal({
           </div>
 
           {description && (
-            <Dialog.Description className="mb-4 text-sm text-neutral-600 dark:text-mauve-300">
+            <Dialog.Description className="mb-4 text-sm text-secondary dark:text-mauve-300">
               {description}
             </Dialog.Description>
           )}

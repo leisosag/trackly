@@ -34,7 +34,11 @@ describe('BottomNav', () => {
   it('resalta visualmente el ítem activo', () => {
     render(<BottomNav items={items} activeId="budgets" onSelect={() => {}} />);
 
-    const budgetsButton = screen.getByText('Presupuestos').closest('button');
-    expect(budgetsButton).toHaveClass('text-neutral-900');
+    const budgetsButton = screen.getByRole('button', { name: 'Presupuestos' });
+    const movementsButton = screen.getByRole('button', { name: 'Movimientos' });
+    expect(budgetsButton).toHaveAttribute('aria-current', 'page');
+    expect(budgetsButton).toHaveClass('text-accent', 'hover:bg-accent-soft');
+    expect(budgetsButton).not.toHaveClass('bg-accent-soft');
+    expect(movementsButton).toHaveClass('text-mauve-700', 'hover:bg-accent-soft');
   });
 });

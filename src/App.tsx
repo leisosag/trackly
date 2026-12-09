@@ -32,20 +32,17 @@ function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-neutral-100 dark:bg-mauve-950">
+    <div className="min-h-screen bg-canvas dark:bg-mauve-950">
       <Toaster
         position="top-center"
-        toastOptions={{
-          duration: 1000,
-          classNames: {
-            toast: 'bg-neutral-900 text-white border-none',
-          },
-        }}
+        theme="system"
+        className="trackly-toaster"
+        toastOptions={{ duration: 1000 }}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-neutral-200 bg-white px-4 py-1 text-sm dark:border-mauve-700 dark:bg-mauve-900">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line bg-panel px-4 py-1 text-sm dark:border-mauve-700 dark:bg-mauve-900">
         {demo && (
-          <p className="py-2 text-neutral-700 dark:text-mauve-200">
+          <p className="py-2 text-secondary dark:text-mauve-200">
             <strong>Modo demo</strong> · Datos ficticios
           </p>
         )}
@@ -57,7 +54,7 @@ function App() {
               confirmLabel="Restablecer datos"
               confirmVia="modal"
               confirmMessage="Se reemplazarán los cambios de esta sesión por los datos de ejemplo."
-              className="min-h-10 border-transparent px-2 text-neutral-700 dark:text-mauve-200"
+              className="min-h-10 border-transparent px-2 text-secondary dark:text-mauve-200"
               onConfirm={() => {
                 resetDemoData();
                 window.location.reload();
@@ -65,7 +62,7 @@ function App() {
             />
           )}
           <a
-            className="flex min-h-10 items-center rounded-lg px-2 font-medium text-cyan-800 hover:underline focus-visible:outline-2 dark:text-cyan-300"
+            className="flex min-h-10 items-center rounded-lg px-2 font-medium text-accent-strong hover:underline focus-visible:outline-2 dark:text-cyan-300"
             href={getModeHref(!demo)}
           >
             {demo ? 'Salir de la demo' : 'Probar demo'}

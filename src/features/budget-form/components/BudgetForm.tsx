@@ -104,16 +104,16 @@ export function BudgetForm({
         disabled={mode === 'edit' ? !enableFields : false}
       />
 
-      <div className="flex items-center justify-between rounded-lg border border-neutral-200 px-3 py-2.5 text-sm text-neutral-600 dark:text-mauve-300">
+      <div className="flex items-center justify-between rounded-lg border border-line px-3 py-2.5 text-sm text-secondary dark:text-mauve-300">
         <span>Período</span>
-        <span className="font-medium text-neutral-900 dark:text-mauve-50">
+        <span className="font-medium text-ink dark:text-mauve-50">
           Mensual
         </span>
       </div>
 
       {!isGeneral && (
         <div>
-          <h4 className="mb-2 text-sm font-medium text-neutral-600 dark:text-mauve-300">
+          <h4 className="mb-2 text-sm font-medium text-secondary dark:text-mauve-300">
             Categorías
           </h4>
           <CategoryMultiSelect

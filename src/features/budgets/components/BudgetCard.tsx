@@ -19,9 +19,9 @@ const STATUS_LABELS: Record<BudgetProgress['status'], string> = {
 };
 
 const STATUS_BAR_COLORS: Record<BudgetProgress['status'], string> = {
-  ok: 'bg-emerald-400',
-  warning: 'bg-amber-400',
-  exceeded: 'bg-red-500',
+  ok: 'bg-emerald-700 dark:bg-emerald-400',
+  warning: 'bg-amber-700 dark:bg-amber-400',
+  exceeded: 'bg-red-700 dark:bg-red-500',
 };
 
 const STATUS_TEXT_COLORS: Record<BudgetProgress['status'], string> = {
@@ -41,9 +41,9 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
     : getBudgetMovements(budget, movements, selectedDate);
 
   return (
-    <div className="flex w-full flex-col gap-2 rounded-xl bg-neutral-50 dark:bg-mauve-800 p-4 text-left">
+    <div className="flex w-full flex-col gap-2 rounded-xl bg-panel dark:bg-mauve-800 p-4 text-left">
       <div className="flex items-start justify-between gap-3">
-        <p className="min-w-0 wrap-anywhere font-medium text-neutral-900 dark:text-mauve-50">
+        <p className="min-w-0 wrap-anywhere font-medium text-ink dark:text-mauve-50">
           {budget.name}
         </p>
         <span className={cn('shrink-0 text-right text-xs font-medium', STATUS_TEXT_COLORS[status])}>
@@ -51,19 +51,19 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
         </span>
       </div>
 
-      <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-mauve-700">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-hover dark:bg-mauve-700">
         <div
           className={cn('h-full rounded-full', STATUS_BAR_COLORS[status])}
           style={{ width: `${barWidth}%` }}
         />
       </div>
 
-      <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm text-neutral-600 dark:text-mauve-300">
+      <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm text-secondary dark:text-mauve-300">
         <span>{formatCurrency(spent)} gastado</span>
         <span>{formatCurrency(remaining)} restante</span>
       </div>
 
-      <p className="text-xs text-neutral-600 dark:text-mauve-300">
+      <p className="text-xs text-secondary dark:text-mauve-300">
         Asignado: {formatCurrency(budget.amount)} · {Math.round(percentage)}%
       </p>
 
@@ -73,7 +73,7 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
             type="button"
             onClick={() => setShowMovements(true)}
             aria-label="ver movimientos"
-            className="flex items-center justify-center gap-1.5 rounded-lg bg-neutral-100 dark:bg-mauve-700 px-3 py-2 text-sm font-medium text-neutral-600 dark:text-mauve-200 hover:bg-neutral-200 dark:hover:bg-mauve-600/40 hover:cursor-pointer sm:w-auto"
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-subtle dark:bg-mauve-700 px-3 py-2 text-sm font-medium text-secondary dark:text-mauve-200 hover:bg-hover dark:hover:bg-mauve-600/40 hover:cursor-pointer sm:w-auto"
           >
             <ReceiptIcon size={16} />
           </button>
@@ -84,7 +84,7 @@ export function BudgetCard({ progress, movements, onClick }: BudgetCardProps) {
           onClick={onClick}
           aria-label="editar"
           className={cn(
-            'flex items-center justify-center gap-1.5 rounded-lg bg-neutral-100 dark:bg-mauve-700 px-3 py-2 text-sm font-medium text-neutral-600 dark:text-mauve-200 hover:bg-neutral-200 dark:hover:bg-mauve-600/40 hover:cursor-pointer sm:w-auto',
+            'flex items-center justify-center gap-1.5 rounded-lg bg-subtle dark:bg-mauve-700 px-3 py-2 text-sm font-medium text-secondary dark:text-mauve-200 hover:bg-hover dark:hover:bg-mauve-600/40 hover:cursor-pointer sm:w-auto',
             budget.isGeneral && 'col-span-2',
           )}
         >

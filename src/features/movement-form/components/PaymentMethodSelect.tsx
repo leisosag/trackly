@@ -15,23 +15,23 @@ export function PaymentMethodSelect({
   const paymentMethods = getPaymentMethods();
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-neutral-500 px-3 py-2.5 dark:border-mauve-400">
+    <div className="flex items-center gap-2 rounded-lg border border-control px-3 py-2.5 dark:border-mauve-400">
       <CreditCardIcon
         size={18}
-        className="shrink-0 text-neutral-400 dark:text-mauve-400"
+        className="shrink-0 text-muted dark:text-mauve-400"
       />
       <select
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Medio de pago"
-        className="w-full bg-transparent text-sm text-neutral-900 dark:text-mauve-50 outline-none disabled:text-mauve-400 enabled:hover:cursor-pointer"
+        className="w-full bg-transparent text-sm text-ink dark:text-mauve-50 disabled:text-muted dark:disabled:text-mauve-400 enabled:hover:cursor-pointer"
       >
         {paymentMethods.map((method) => (
           <option
             key={method.id}
             value={method.id}
-            className="text-neutral-900 bg-white"
+            className="bg-panel text-ink dark:bg-mauve-800 dark:text-mauve-50"
           >
             {method.name}
           </option>

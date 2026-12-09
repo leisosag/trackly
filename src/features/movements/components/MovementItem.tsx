@@ -26,7 +26,7 @@ export function MovementItem({ movement, onClick }: MovementItemProps) {
     <button
       type="button"
       onClick={() => onClick?.(movement)}
-      className="flex w-full items-center gap-3 px-2 py-3 text-left focus-visible:outline-offset-[-2px] bg-panel hover:bg-subtle dark:bg-mauve-800 dark:hover:bg-mauve-800/80 hover:cursor-pointer"
+      className="flex w-full items-center gap-3 px-2 py-3 text-left focus-visible:outline-offset-[-2px] bg-panel hover:bg-accent-soft dark:bg-mauve-800 dark:hover:bg-mauve-800/80 hover:cursor-pointer"
     >
       {category && <CategoryIcon category={category} iconSize={20} />}
 

@@ -54,7 +54,7 @@ function App() {
               confirmLabel="Restablecer datos"
               confirmVia="modal"
               confirmMessage="Se reemplazarán los cambios de esta sesión por los datos de ejemplo."
-              className="min-h-10 border-transparent px-2 text-secondary dark:text-mauve-200"
+              className="min-h-10 border-0 px-2 text-secondary dark:text-mauve-200"
               onConfirm={() => {
                 resetDemoData();
                 window.location.reload();

@@ -26,27 +26,27 @@ export function MovementItem({ movement, onClick }: MovementItemProps) {
     <button
       type="button"
       onClick={() => onClick?.(movement)}
-      className="flex w-full items-center gap-3 px-2 py-3 text-left bg-neutral-50 hover:bg-neutral-100 dark:bg-mauve-800 dark:hover:bg-mauve-800/80 hover:cursor-pointer"
+      className="flex w-full items-center gap-3 px-2 py-3 text-left focus-visible:outline-offset-[-2px] bg-panel hover:bg-accent-soft dark:bg-mauve-800 dark:hover:bg-mauve-800/80 hover:cursor-pointer"
     >
       {category && <CategoryIcon category={category} iconSize={20} />}
 
       <div className="flex-1 flex flex-col min-w-0 gap-1">
-        <p className="flex items-end gap-2 font-medium text-neutral-900 dark:text-mauve-50">
+        <p className="flex items-end gap-2 font-medium text-ink dark:text-mauve-50">
           {category?.name ?? 'Sin categoría'}
           {paymentMethod?.kind === 'credit' && (
             <CreditCardIcon
               size={14}
-              className="shrink-0 text-neutral-500 dark:text-mauve-400 mb-1"
+              className="shrink-0 text-muted dark:text-mauve-400 mb-1"
             />
           )}
         </p>
         {movement.description && (
-          <p className="truncate text-sm text-neutral-500 dark:text-mauve-400">
+          <p className="truncate text-sm text-muted dark:text-mauve-400">
             {movement.description}
           </p>
         )}
         {installmentLabel && (
-          <p className="truncate text-xs text-neutral-400 dark:text-mauve-500">
+          <p className="truncate text-xs text-muted dark:text-mauve-500">
             {installmentLabel}
           </p>
         )}
@@ -54,8 +54,8 @@ export function MovementItem({ movement, onClick }: MovementItemProps) {
 
       <span
         className={cn(
-          'text-lg font-semibold dark:text-mauve-50',
-          isIncome ? 'dark:text-emerald-400' : 'dark:text-rose-400',
+          'text-lg font-semibold',
+          isIncome ? 'text-emerald-800 dark:text-emerald-400' : 'text-red-700 dark:text-rose-400',
         )}
       >
         {isIncome ? '+' : '-'}

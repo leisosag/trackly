@@ -3,6 +3,7 @@ import {
   type Category,
   type CategoryType,
 } from '@/features/categories';
+import { getSelectionChipClasses } from '../utils';
 import { CategoryIcon } from './CategoryIcon';
 
 interface CategoryMultiSelectProps {
@@ -38,21 +39,18 @@ function CategoryButton({
   return (
     <button
       type="button"
+      className={getSelectionChipClasses(category.colorScheme, isSelected)}
+      disabled={disabled}
       {...(showCheckedState
         ? { role: 'checkbox' as const, 'aria-checked': isSelected }
-        : {})}
-      onClick={() => {
-        if (disabled) return;
-        onClick();
-      }}
+        : { 'aria-pressed': isSelected })}
+      onClick={onClick}
     >
       <CategoryIcon
         category={category}
-        isCircle={false}
-        active={isSelected}
-        borderOnHover
-        disabled={disabled}
+        className="bg-transparent p-0 text-inherit dark:bg-transparent dark:text-inherit"
       />
+      <span>{category.name}</span>
     </button>
   );
 }
@@ -96,7 +94,7 @@ export function CategoryMultiSelect({
         return (
           <div key={type}>
             {showGroupHeaders && (
-              <h4 className="mb-2 text-sm font-medium text-neutral-600 dark:text-mauve-300">
+              <h4 className="mb-2 text-sm font-medium text-secondary dark:text-mauve-300">
                 {GROUP_LABELS[type]}
               </h4>
             )}

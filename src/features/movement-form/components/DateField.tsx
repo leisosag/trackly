@@ -23,24 +23,24 @@ export function DateField({
     <button
       type="button"
       onClick={openPicker}
-      className="flex w-full items-center justify-between rounded-lg border border-neutral-500 px-3 py-2.5 dark:border-mauve-400 text-left enabled:hover:bg-neutral-50 dark:enabled:hover:bg-mauve-700/40 hover:cursor-pointer disabled:cursor-default"
+      className="flex w-full items-center justify-between rounded-lg border border-control px-3 py-2.5 dark:border-mauve-400 text-left enabled:hover:bg-subtle dark:enabled:hover:bg-mauve-700/40 enabled:hover:cursor-pointer"
       disabled={disabled}
     >
-      <div className="flex items-center gap-2 text-sm text-neutral-700">
+      <div className="flex items-center gap-2 text-sm text-secondary">
         <CalendarIcon
           size={18}
-          className="text-neutral-600 dark:text-mauve-300"
+          className="text-secondary dark:text-mauve-300"
         />
-        <span className="text-neutral-600 dark:text-mauve-300">Fecha</span>
+        <span className="text-secondary dark:text-mauve-300">Fecha</span>
       </div>
 
-      <div className="flex items-center gap-1 text-sm text-neutral-500">
-        <span className="text-neutral-600 dark:text-mauve-300">
+      <div className="flex items-center gap-1 text-sm text-muted">
+        <span className="text-secondary dark:text-mauve-300">
           {formatDateLabel(value)}
         </span>
         <CaretRightIcon
           size={14}
-          className="text-neutral-600 dark:text-mauve-300"
+          className="text-secondary dark:text-mauve-300"
         />
         <input
           ref={inputRef}

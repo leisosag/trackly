@@ -22,7 +22,7 @@ export function MonthSelector({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'flex items-center justify-between bg-neutral-900 px-4 py-2 dark:bg-mauve-800 rounded-t-lg',
+        'flex items-center justify-between bg-accent-soft px-4 py-2 dark:bg-mauve-800 rounded-t-lg',
         className,
       )}
     >
@@ -32,12 +32,12 @@ export function MonthSelector({ className }: { className?: string }) {
           type="button"
           onClick={goToPreviousMonth}
           aria-label="Mes anterior"
-          className="rounded-full p-1.5 text-neutral-400 hover:cursor-pointer hover:bg-white/10 dark:text-mauve-400 hover:text-white"
+          className="rounded-full p-1.5 text-accent-strong hover:cursor-pointer hover:bg-accent-hover dark:text-mauve-400 dark:hover:bg-white/10 dark:hover:text-white"
         >
           <CaretLeftIcon size={18} />
         </button>
 
-        <span className="min-w-32 text-center text-sm font-medium text-mauve-400">
+        <span className="min-w-32 text-center text-sm font-medium text-secondary dark:text-mauve-400">
           {formatMonthLabel(selectedDate)}
         </span>
 
@@ -45,7 +45,7 @@ export function MonthSelector({ className }: { className?: string }) {
           type="button"
           onClick={goToNextMonth}
           aria-label="Mes siguiente"
-          className="rounded-full p-1.5 text-neutral-400 hover:cursor-pointer hover:bg-white/10 dark:text-mauve-400 hover:text-white"
+          className="rounded-full p-1.5 text-accent-strong hover:cursor-pointer hover:bg-accent-hover dark:text-mauve-400 dark:hover:bg-white/10 dark:hover:text-white"
         >
           <CaretRightIcon size={18} />
         </button>
@@ -59,7 +59,7 @@ export function MonthSelector({ className }: { className?: string }) {
           'rounded-full px-3 py-1 text-xs font-medium hover:cursor-pointer',
           isCurrentMonth
             ? 'invisible'
-            : 'text-neutral-400 dark:text-mauve-400 hover:text-white hover:bg-white/10',
+            : 'text-accent-strong hover:bg-accent-hover dark:text-mauve-400 dark:hover:text-white dark:hover:bg-white/10',
         )}
       >
         Hoy

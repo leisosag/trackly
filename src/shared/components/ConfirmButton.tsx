@@ -18,7 +18,7 @@ export function ConfirmButton({
       disabled={disabled}
       onClick={onConfirm}
       className={cn(
-        'flex items-center justify-center rounded-xl bg-neutral-900 dark:bg-cyan-300 py-3 font-medium text-white dark:text-mauve-900 disabled:bg-neutral-300 dark:disabled:bg-mauve-400 enabled:hover:cursor-pointer',
+        'flex items-center justify-center rounded-xl bg-accent enabled:hover:bg-accent-strong dark:bg-cyan-300 dark:enabled:hover:bg-cyan-300 py-3 font-medium text-white dark:text-mauve-900 disabled:bg-line disabled:text-secondary dark:disabled:text-mauve-900 dark:disabled:bg-mauve-400 enabled:hover:cursor-pointer',
         className,
       )}
       aria-label="guardar"

@@ -60,7 +60,7 @@ export function MovementFilterModal({
         />
 
         <div>
-          <h4 className="mb-2 text-sm font-medium text-neutral-500">
+          <h4 className="mb-2 text-sm font-medium text-muted">
             Medio de pago
           </h4>
           <PaymentMethodMultiSelect
@@ -72,7 +72,7 @@ export function MovementFilterModal({
         <button
           type="button"
           onClick={() => onApply(categoryIds, paymentMethodIds)}
-          className="flex items-center justify-center rounded-xl bg-neutral-900 dark:bg-cyan-300 py-3 text-sm font-medium text-white dark:text-mauve-900 hover:cursor-pointer"
+          className="flex items-center justify-center rounded-xl bg-accent enabled:hover:bg-accent-strong dark:bg-cyan-300 dark:enabled:hover:bg-cyan-300 py-3 text-sm font-medium text-white dark:text-mauve-900 hover:cursor-pointer"
         >
           Filtrar
         </button>

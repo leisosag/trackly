@@ -135,7 +135,7 @@ describe('MovementForm', () => {
     await user.click(screen.getByRole('button', { name: 'Transporte' }));
 
     const editing = screen.getByRole('button', { name: 'Editando' });
-    expect(editing).toHaveClass('bg-blue-600');
+    expect(editing).toHaveClass('bg-accent');
     expect(screen.getByLabelText(/descripción/i)).toBeEnabled();
 
     await user.click(editing);

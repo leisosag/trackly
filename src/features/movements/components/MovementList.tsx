@@ -15,7 +15,7 @@ export function MovementList({
 
   if (groups.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 px-10 md:px-0 text-neutral-400 text-center">
+      <div className="flex flex-col items-center justify-center py-16 px-10 md:px-0 text-muted text-center">
         <p>Todavía no cargaste movimientos en este período</p>
       </div>
     );

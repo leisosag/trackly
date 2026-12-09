@@ -159,15 +159,15 @@ export function CreditCardsPage() {
     <>
       <div className="sticky top-0 z-2">
         <MonthSelector />
-        <header className="bg-neutral-900 dark:bg-mauve-800 py-4 px-6 text-white rounded-b-lg">
+        <header className="bg-accent-soft dark:bg-mauve-800 py-4 px-6 text-ink dark:text-white rounded-b-lg">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-base text-neutral-400">
+              <p className="text-base text-secondary dark:text-neutral-400">
                 Resumen de {formatPeriodLabel(period)}
               </p>
               <p
                 data-testid="credit-cards-total"
-                className="text-3xl font-semibold dark:text-cyan-300"
+                className="text-3xl font-semibold text-accent-strong dark:text-cyan-300"
               >
                 {formatCurrency(total)}
               </p>
@@ -178,12 +178,12 @@ export function CreditCardsPage() {
                 type="button"
                 onClick={() => setCategoryFilterOpen(true)}
                 aria-label="Filtrar por categoría"
-                className="rounded-full p-2 text-neutral-400 hover:cursor-pointer hover:bg-white/10 hover:text-white"
+                className="rounded-full p-2 text-accent-strong hover:cursor-pointer hover:bg-accent-hover dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 <FunnelIcon
                   size={20}
                   weight={hasActiveCategoryFilter ? 'fill' : 'regular'}
-                  className={hasActiveCategoryFilter ? 'dark:text-cyan-300' : ''}
+                  className={hasActiveCategoryFilter ? 'text-accent dark:text-cyan-300' : ''}
                 />
               </button>
 
@@ -191,7 +191,7 @@ export function CreditCardsPage() {
                 type="button"
                 onClick={() => setManageOpen(true)}
                 aria-label="Gestionar tarjetas"
-                className="rounded-full p-2 text-neutral-400 hover:cursor-pointer hover:bg-white/10 hover:text-white"
+                className="rounded-full p-2 text-accent-strong hover:cursor-pointer hover:bg-accent-hover dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 <GearSixIcon size={20} />
               </button>
@@ -201,10 +201,10 @@ export function CreditCardsPage() {
       </div>
 
       {hasActiveCategoryFilter && (
-        <div className="flex items-center justify-between gap-2 bg-neutral-100 dark:bg-mauve-900 px-4 py-3 text-sm">
-          <div className="flex flex-col gap-0.5 text-neutral-600 dark:text-mauve-300">
+        <div className="flex items-center justify-between gap-2 bg-subtle dark:bg-mauve-900 px-4 py-3 text-sm">
+          <div className="flex flex-col gap-0.5 text-secondary dark:text-mauve-300">
             {categoryLabel && <p>{categoryLabel}</p>}
-            <p className="text-neutral-500 dark:text-mauve-400">
+            <p className="text-muted dark:text-mauve-400">
               Gasto: {formatCurrency(filteredTotal)}
             </p>
           </div>
@@ -212,7 +212,7 @@ export function CreditCardsPage() {
             type="button"
             onClick={() => setFilterCategoryIds([])}
             aria-label="Quitar filtro"
-            className="shrink-0 rounded-full p-1 text-neutral-400 hover:cursor-pointer hover:bg-neutral-200 dark:hover:bg-mauve-700/40 hover:text-neutral-600 dark:text-mauve-400 dark:hover:text-mauve-50"
+            className="shrink-0 rounded-full p-1 text-muted hover:cursor-pointer hover:bg-hover dark:hover:bg-mauve-700/40 hover:text-secondary dark:text-mauve-400 dark:hover:text-mauve-50"
           >
             <XIcon size={14} />
           </button>
@@ -227,10 +227,10 @@ export function CreditCardsPage() {
             ({ card, movements: groupMovements, total: cardTotal }) => (
               <div key={card.id}>
                 <div className="flex items-center justify-between pt-4 pb-1">
-                  <h4 className="text-sm font-medium text-neutral-500">
+                  <h4 className="text-sm font-medium text-muted">
                     {card.name}
                   </h4>
-                  <span className="text-sm text-neutral-400">
+                  <span className="text-sm text-muted">
                     {formatCurrency(cardTotal)}
                   </span>
                 </div>
@@ -254,7 +254,7 @@ export function CreditCardsPage() {
           <button
             type="button"
             onClick={() => setFormState({ mode: 'create' })}
-            className="flex items-center justify-center gap-2 rounded-xl bg-neutral-900 dark:bg-cyan-300 py-3 text-sm font-medium text-white dark:text-mauve-900 hover:cursor-pointer"
+            className="flex items-center justify-center gap-2 rounded-xl bg-accent enabled:hover:bg-accent-strong dark:bg-cyan-300 dark:enabled:hover:bg-cyan-300 py-3 text-sm font-medium text-white dark:text-mauve-900 hover:cursor-pointer"
           >
             <PlusIcon size={18} weight="bold" />
             Agregar tarjeta

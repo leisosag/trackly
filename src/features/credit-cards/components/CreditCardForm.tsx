@@ -82,7 +82,7 @@ export function CreditCardForm({
           </div>
 
           {initialCard?.isActive && onDeactivate && !canDeactivate && (
-            <p className="text-xs text-neutral-600 dark:text-mauve-300">
+            <p className="text-xs text-secondary dark:text-mauve-300">
               No se puede desactivar: tiene movimientos cargados para este mes o
               meses siguientes.
             </p>

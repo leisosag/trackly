@@ -30,7 +30,7 @@ export function InstallmentsField({
       />
 
       {periodLabels.length > 0 && (
-        <p className="px-1 text-xs text-neutral-600 dark:text-mauve-300">
+        <p className="px-1 text-xs text-secondary dark:text-mauve-300">
           {periodLabels.length === 1
             ? `Se va a reflejar en el resumen de ${periodLabels[0]}`
             : `Se van a crear ${periodLabels.length} movimientos, uno por resumen: ${periodLabels.join(', ')}`}

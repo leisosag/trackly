@@ -22,16 +22,16 @@ export function MovementGroup({ group, onMovementClick }: MovementGroupProps) {
 
   return (
     <div>
-      <div className="flex items-start justify-between gap-2 p-2 rounded-t-lg bg-neutral-200 dark:bg-mauve-900">
-        <h3 className="text-sm font-medium capitalize text-neutral-700 dark:text-mauve-50">
+      <div className="flex items-start justify-between gap-2 p-2 rounded-t-lg bg-hover dark:bg-mauve-900">
+        <h3 className="text-sm font-medium capitalize text-secondary dark:text-mauve-50">
           {formatGroupDate(group.date)}
         </h3>
-        <div className="flex flex-col gap-1 items-end text-xs text-neutral-500 dark:text-mauve-400">
+        <div className="flex flex-col gap-1 items-end text-xs text-muted dark:text-mauve-400">
           {income > 0 && <span>Ingresos: {formatCurrency(income)}</span>}
           {expense > 0 && <span>Gastos: {formatCurrency(expense)}</span>}
         </div>
       </div>
-      <div className="divide-y divide-neutral-100 dark:divide-mauve-500 overflow-hidden rounded-b-lg [&>*:last-child]:rounded-b-lg">
+      <div className="divide-y divide-line dark:divide-mauve-500 overflow-hidden rounded-b-lg [&>*:last-child]:rounded-b-lg">
         {group.movements.map((movement) => (
           <MovementItem
             key={movement.id}

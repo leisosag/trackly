@@ -14,7 +14,7 @@ export function Fab({ onClick, label = 'Agregar', className }: FabProps) {
       onClick={onClick}
       aria-label={label}
       className={cn(
-        'flex size-14 items-center justify-center rounded-full bg-neutral-900 text-white shadow-lg transition-transform hover:scale-110 active:scale-95 hover:cursor-pointer dark:bg-cyan-300 dark:text-mauve-900',
+        'flex size-14 items-center justify-center rounded-full bg-accent text-white shadow-lg hover:bg-accent-strong dark:hover:bg-cyan-300 transition-transform hover:scale-110 active:scale-95 hover:cursor-pointer dark:bg-cyan-300 dark:text-mauve-900',
         className ?? 'pointer-events-auto',
       )}
     >

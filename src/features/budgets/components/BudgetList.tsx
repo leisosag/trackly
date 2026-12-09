@@ -23,7 +23,7 @@ export function BudgetList({
     <div className="flex flex-col gap-4 py-4">
       {general && (
         <div>
-          <h4 className="mb-2 text-sm font-medium text-neutral-500">General</h4>
+          <h4 className="mb-2 text-sm font-medium text-muted">General</h4>
           <BudgetCard
             progress={calculateBudgetProgress(general, movements, selectedDate)}
             movements={movements}
@@ -33,12 +33,12 @@ export function BudgetList({
       )}
 
       <div>
-        <h4 className="mb-2 text-sm font-medium text-neutral-500">
+        <h4 className="mb-2 text-sm font-medium text-muted">
           Personalizados
         </h4>
 
         {custom.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-neutral-400">
+          <div className="flex flex-col items-center justify-center py-8 text-muted">
             <p>Todavía no creaste presupuestos personalizados</p>
           </div>
         ) : (

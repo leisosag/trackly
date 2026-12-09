@@ -170,16 +170,15 @@ export function MovementForm({
           onClick={() => setStep('category')}
           disabled={mode === 'edit' ? !enableFields : false}
           aria-label="Volver a elegir categoría"
-          className="flex w-fit items-center gap-2 rounded-full py-1 pr-3 hover:enabled:bg-neutral-100 dark:enabled:hover:bg-mauve-900/30 hover:enabled:cursor-pointer"
+          className="flex w-fit items-center gap-2 rounded-full py-1 pr-3 hover:enabled:bg-subtle dark:enabled:hover:bg-mauve-900/30 hover:enabled:cursor-pointer"
         >
           {selectedCategory && (
             <CategoryIcon
               category={selectedCategory}
               className="p-2"
-              disabled={mode === 'edit' ? !enableFields : false}
             />
           )}
-          <span className="font-medium text-neutral-900 dark:text-mauve-50">
+          <span className="font-medium text-ink dark:text-mauve-50">
             {selectedCategory?.name}
           </span>
         </button>
@@ -219,7 +218,7 @@ export function MovementForm({
             }
           />
           {lockPaymentMethod && (
-            <p className="px-1 text-xs text-neutral-600 dark:text-mauve-300">
+            <p className="px-1 text-xs text-secondary dark:text-mauve-300">
               El medio de pago no se puede modificar en una compra en cuotas.
             </p>
           )}

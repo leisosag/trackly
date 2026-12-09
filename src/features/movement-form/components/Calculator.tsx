@@ -56,14 +56,14 @@ export function Calculator({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="rounded-xl bg-neutral-100 dark:bg-mauve-700 px-4 py-3 text-right">
+      <div className="rounded-xl bg-subtle dark:bg-mauve-700 px-4 py-3 text-right">
         <p
           data-testid="expression-display"
-          className="min-h-6 text-sm text-neutral-500 dark:text-mauve-400"
+          className="min-h-6 text-sm text-muted dark:text-mauve-400"
         >
           {expression || '0'}
         </p>
-        <p className="text-2xl font-semibold text-neutral-900 dark:text-mauve-50">
+        <p className="text-2xl font-semibold text-ink dark:text-mauve-50">
           {result !== null ? formatCurrency(result) : '—'}
         </p>
       </div>
@@ -75,7 +75,7 @@ export function Calculator({
             type="button"
             disabled={disabled}
             onClick={() => handleKey(key)}
-            className="rounded-lg bg-neutral-50 dark:bg-mauve-700 py-3 text-base font-medium text-neutral-800 dark:text-mauve-50 hover:bg-neutral-200 dark:hover:bg-mauve-600/30 active:bg-neutral-300 enabled:hover:cursor-pointer dark:disabled:bg-mauve-400"
+            className="rounded-lg bg-subtle dark:bg-mauve-700 py-3 text-base font-medium text-ink dark:text-mauve-50 hover:bg-hover dark:hover:bg-mauve-600/30 active:bg-line disabled:bg-line disabled:text-muted dark:disabled:text-mauve-900 enabled:hover:cursor-pointer dark:disabled:bg-mauve-400"
           >
             {key}
           </button>

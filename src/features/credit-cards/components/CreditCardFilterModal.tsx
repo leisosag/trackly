@@ -55,7 +55,7 @@ export function CreditCardFilterModal({
         <button
           type="button"
           onClick={() => onApply(categoryIds)}
-          className="flex items-center justify-center rounded-xl bg-neutral-900 dark:bg-cyan-300 py-3 text-sm font-medium text-white dark:text-mauve-900 hover:cursor-pointer"
+          className="flex items-center justify-center rounded-xl bg-accent enabled:hover:bg-accent-strong dark:bg-cyan-300 dark:enabled:hover:bg-cyan-300 py-3 text-sm font-medium text-white dark:text-mauve-900 hover:cursor-pointer"
         >
           Filtrar
         </button>

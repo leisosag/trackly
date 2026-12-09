@@ -1,5 +1,51 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-canvas: #f7f4f7;
+  --color-panel: #ffffff;
+  --color-subtle: #f0ebf0;
+  --color-hover: #e8e0e7;
+  --color-line: #ddd2dc;
+  --color-control: #827183;
+  --color-ink: #2c232e;
+  --color-secondary: #514454;
+  --color-muted: #655768;
+  --color-accent: #70466d;
+  --color-accent-strong: #55334f;
+  --color-accent-soft: #f0e5ef;
+  --color-accent-hover: #e7d4e5;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    --focus-color: var(--color-accent);
+  }
+
+  :where(button, a, input, select):focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      color: var(--color-mauve-50);
+      background-color: var(--color-mauve-950);
+      --focus-color: var(--color-cyan-300);
+      --color-muted: var(--color-mauve-400);
+    }
+  }
+}
+
 @utility content-frame {
   @apply mx-auto max-w-4xl px-4 md:w-[calc(100%_-_3rem)];
+}
+
+.trackly-toaster[data-sonner-toaster][data-sonner-theme='light'] {
+  --normal-bg: var(--color-panel);
+  --normal-border: var(--color-line);
+  --normal-text: var(--color-ink);
 }
